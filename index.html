@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Juice Brand - Pro Dynamic Theme</title>
+    <!-- Google Fonts: Pacifico for joining/cursive text, Poppins for clean body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables to handle dynamic theme color changes */
+        :root {
+            --theme-color: #c2185b; /* Default for Strawberry */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 50% 50%, #ff9a9e 0%, #fecfef 100%);
+            transition: background 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            color: #222;
+        }
+
+        /* Navbar */
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo img {
+            height: 45px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--theme-color);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.6s ease;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--theme-color);
+            transition: width 0.3s ease, background-color 0.6s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .btn-order {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 30px;
+            background-color: var(--theme-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: background-color 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100vh;
+            padding: 0 10%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content {
+            flex: 1;
+            max-width: 550px;
+            will-change: transform, opacity;
+        }
+
+        /* Joining writing font for Title */
+        .content h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4.5rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--theme-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            transition: color 0.6s ease;
+        }
+
+        .content p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .image-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            will-change: transform, opacity;
+        }
+
+        .image-box img {
+            max-height: 75vh;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));
+        }
+
+        /* Smooth Figma-style Animations */
+        .animate-out-text { animation: textOut 0.6s forwards cubic-bezier(0.87, 0, 0.13, 1); }
+        .animate-out-img { animation: imgOut 0.6s forwards cubic-bezier(0.87, 0, 0.13, 1); }
+        .animate-in-text { animation: textIn 0.6s forwards cubic-bezier(0.87, 0, 0.13, 1); }
+        .animate-in-img { animation: imgIn 0.6s forwards cubic-bezier(0.87, 0, 0.13, 1); }
+
+        @keyframes textOut {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-40px); opacity: 0; }
+        }
+        @keyframes imgOut {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0.8) rotate(10deg); opacity: 0; }
+        }
+        @keyframes textIn {
+            0% { transform: translateY(40px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes imgIn {
+            0% { transform: scale(0.8) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* Advanced Pro Decor: Glassmorphism Circles */
+        .glass-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.18);
+            z-index: 1;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+        .c1 { width: 300px; height: 300px; top: 10%; right: 40%; }
+        .c2 { width: 500px; height: 500px; bottom: -10%; left: -5%; }
+
+        /* Highly Responsive Media Queries - Exactly Centered */
+        @media (max-width: 991px) {
+            .content h1 { font-size: 3.5rem; }
+            .nav-links { gap: 20px; }
+            .image-box img { max-height: 60vh; }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .logo { width: 100%; text-align: center; }
+            .logo img { height: 40px; }
+            
+            .hero {
+                flex-direction: column-reverse;
+                justify-content: flex-start;
+                align-items: center;
+                text-align: center;
+                padding: 100px 5% 20px;
+            }
+            
+            .content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                height: 40vh; /* Locked height so layout doesn't shift */
+                width: 100%;
+                z-index: 20;
+            }
+
+            .content h1 { 
+                font-size: 3rem; 
+                margin-bottom: 10px; 
+                min-height: 90px; /* Lock title height space */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .content p { 
+                font-size: 0.95rem; 
+                margin-bottom: 20px; 
+                max-width: 95%; 
+                min-height: 80px; /* Lock paragraph height space */
+            }
+            
+            .image-box {
+                width: 100%;
+                height: 40vh; /* Locked height so images don't shift layout */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .image-box img {
+                height: 100%; /* Fill the fixed container */
+                width: 100%;
+                object-fit: contain;
+                margin-bottom: 10px;
+            }
+
+            /* Responsive Glass Circles for Mobile */
+            .c1 { width: 150px; height: 150px; top: 15%; right: -10%; }
+            .c2 { width: 250px; height: 250px; bottom: 5%; left: -20%; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links { display: none; } 
+            nav { justify-content: space-between; flex-wrap: nowrap; }
+            .logo { width: auto; }
+            .content h1 { font-size: 2.5rem; min-height: 80px;}
+            .image-box { height: 35vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-circle c1"></div>
+    <div class="glass-circle c2"></div>
+
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="Brand Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="https://shrajuice.netlify.app/">Home</a></li>
+            <li><a href="https://shrajuice.netlify.app/">About</a></li>
+            <li><a href="https://shrajuice.netlify.app/">Juices</a></li>
+            <li><a href="https://shrajuice.netlify.app/">Contact</a></li>
+        </ul>
+      <a href="https://shrajuice.netlify.app/" target="_blank" rel="noopener noreferrer">
+    <button class="btn-order">Order Now</button>
+</a>
+    </nav>
+
+    <header class="hero">
+        <div class="content" id="text-content">
+            <h1 id="title">Strawberry Splash</h1>
+            <p id="desc">Experience the ultimate burst of freshness with our 100% natural strawberry juice. Sweet, tangy, packed with vitamins, and absolutely delicious!</p>
+            <a href="https://shrajuice.netlify.app/">
+    <button class="btn-order">Order Now</button>
+        </div>
+        <div class="image-box" id="img-content">
+            <img id="product-img" src="stawabarry-compressed.png" alt="Strawberry Juice">
+        </div>
+    </header>
+
+    <script>
+        const products = [
+            {
+                title: "Strawberry Splash",
+                desc: "Experience the ultimate burst of freshness with our 100% natural strawberry juice. Sweet, tangy, packed with vitamins, and absolutely delicious!",
+                img: "stawabarry-compressed.png",
+                bg: "radial-gradient(circle at 60% 40%, #ff758c 0%, #ff7eb3 100%)",
+                themeColor: "#c2185b"
+            },
+            {
+                title: "Tropical Mango",
+                desc: "Dive into the sweet and rich taste of sun-ripened mangoes. A perfect summer refresher crafted just for you to beat the heat.",
+                img: "mango juice- compressed.png",
+                bg: "radial-gradient(circle at 60% 40%, #f6d365 0%, #fda085 100%)",
+                themeColor: "#e65100"
+            },
+            {
+                title: "Peach Bliss",
+                desc: "Refresh your senses with the light, aromatic, and heavenly taste of our premium peach juice. Nature's goodness in every sip.",
+                img: "peach-compressed.png",
+                bg: "radial-gradient(circle at 60% 40%, #ffecd2 0%, #fcb69f 100%)",
+                themeColor: "#d84315"
+            },
+            {
+                title: "Green Grape Magic",
+                desc: "Crisp, sweet, and incredibly refreshing. Enjoy the vibrant and natural flavors of our freshly picked green grape juice.",
+                img: "graps-compressed.png",
+                bg: "radial-gradient(circle at 60% 40%, #e8f5c8 0%, #b2fba5 100%)",
+                themeColor: "#1b5e20"
+            }
+        ];
+
+        let currentIndex = 0;
+        
+        const titleEl = document.getElementById('title');
+        const descEl = document.getElementById('desc');
+        const imgEl = document.getElementById('product-img');
+        const textContent = document.getElementById('text-content');
+        const imgContent = document.getElementById('img-content');
+        
+        const rootElement = document.documentElement;
+
+        function changeProduct() {
+            textContent.classList.remove('animate-in-text');
+            imgContent.classList.remove('animate-in-img');
+            
+            textContent.classList.add('animate-out-text');
+            imgContent.classList.add('animate-out-img');
+
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % products.length;
+                const nextProduct = products[currentIndex];
+
+                titleEl.innerText = nextProduct.title;
+                descEl.innerText = nextProduct.desc;
+                imgEl.src = nextProduct.img;
+                
+                document.body.style.background = nextProduct.bg;
+                
+                rootElement.style.setProperty('--theme-color', nextProduct.themeColor);
+
+                textContent.classList.remove('animate-out-text');
+                imgContent.classList.remove('animate-out-img');
+
+                textContent.classList.add('animate-in-text');
+                imgContent.classList.add('animate-in-img');
+
+            }, 600); 
+        }
+
+        setInterval(changeProduct, 3200); 
+
+    </script>
+</body>
+</html>
